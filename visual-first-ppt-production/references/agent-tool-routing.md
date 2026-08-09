@@ -1,0 +1,19 @@
+# Agent and Tool Routing
+
+Use only the capabilities required for the approved stage.
+
+- Before reading local inputs, apply the one-call preflight rule from `SKILL.md`. Use authoritative native metadata and content access when available; otherwise run `../scripts/inspect-input-files.js --inspect-and-index` once for all inputs. Use its compact candidates for type confirmation and its stored validated content after approval. Load `input-preflight-routing.md` only for errors, conflicts, or unsupported inputs.
+- Use the task-local machine index for every later stage instead of rereading unchanged source files.
+- Before an approval-stage response, read `approval-output.md`. Use commentary for progress and tools, then repeat the complete decision packet in the final response.
+- Before showing a bundled image, read `local-asset-display.md`, verify the file, and use the available local image-view tool when possible. In the response, render with normalized absolute-path Markdown; never expose a Windows backslash path as the image destination.
+- Treat image-view results as validation only. Re-embed required images in the final response because tool activity may be collapsed.
+- During visual-direction confirmation, display `../assets/call_RY3W5.png` and `../assets/call_YONHft.png` with the recommended primary style and optional supporting style. Do not call `imagegen` to create a new comparison or sample image at this stage.
+- After direction approval, lock the visual system and execute `../scripts/build-imagegen-packets.js` with the selected execution profile. Use `../scripts/production-scheduler.js` as the allocation authority. In `standard`, dedicate `imagegen_a` and `imagegen_b` to uninterrupted ImageGen calls; in `terra-stable`, dedicate only `imagegen_a` and never schedule `imagegen_b`. Generation lines do not inspect, narrate progress, mutate shared state, or perform delivery work. Keep the persistent `checker` responsible for every necessary non-generation production task. Rerun scheduling only after committed production changes. Follow the profile-aware recovery state machine in `pdf-production-requirements.md`.
+- Give Checker the scheduler's complete `slideNumbers` batch of up to four ready pages in `standard` or one ready page in `terra-stable`. It receives the completed files, checks technical integrity, views batch images in parallel when tooling permits, compares each with its own packet, classifies defects, and returns separate SHA-bound results in one turn. The main agent records the compact results without respawning or re-prompting Checker between pages. Append regeneration findings to the FIFO tail behind all unfinished first-pass pages; never insert them ahead of new pages.
+- Execute `../scripts/assemble-image-pdf.js` only after the scheduler reports `assemblyReady:true`. From that point, no agent may repeat page-content or visual inspection or view the assembled PDF. Assembly reads recorded paths and metadata only, sorts by slide number, validates page count/order/current-revision hashes/accepted-repair provenance/dimensions/ratio/source provenance/integrity, and writes the PDF plus record. Route any technical mismatch back only to the affected scope.
+- Use `../scripts/workflow-state.js` for every stage transition and `../scripts/validate-workflow-gate.js` before PDF production or PDF presentation.
+- Use presentation-reading capabilities only when a PPT/PPTX is an input source. Do not load a presentation-production capability or create a PPTX output after PDF delivery.
+- Use web access only when the user requests research or the needed facts are time-sensitive or otherwise require verification.
+- Use agents only when the user requests delegation or parallel agent work, or when current instructions explicitly require it.
+
+The main agent owns approvals, confirmed requirements, the PDF review pause, integration, and final delivery.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual-First PPT Production"
+  short_description: "Route approved presentation designs to visual or native production"
+  default_prompt: "Use $visual-first-ppt-production to approve the presentation type, narrative, semantic content storyboard, and visual direction, then produce a validated ImageGen PDF for Selective Editable PPT unless I explicitly request native editable PowerPoint production."

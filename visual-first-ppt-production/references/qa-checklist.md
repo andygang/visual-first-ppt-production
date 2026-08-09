@@ -1,0 +1,184 @@
+# QA Checklist
+
+## Approval gates
+
+- [ ] One task-local workflow-state file was initialized with `pdf-only` scope.
+- [ ] Every approval transition was recorded sequentially by `scripts/workflow-state.js`; no stage was inferred or skipped.
+- [ ] Simulations and演绎 did not initialize or mutate production state, and no hypothetical approval carried into real execution.
+- [ ] No automatic, default, inferred, simulated, pre-authorized, “all approved,” or other global approval was accepted as gate evidence.
+- [ ] All user-provided local inputs were identified in one prerequisite batch before content reading.
+- [ ] Native authoritative metadata and content access were used when available; otherwise `scripts/inspect-input-files.js --inspect-and-index` was executed exactly once with all input paths.
+- [ ] `input-preflight-routing.md` was loaded only when the combined command reported an error, type/signature conflict, or unsupported input.
+- [ ] Each file was routed directly to the matching reader by detected type, signature, and explicit text encoding.
+- [ ] The indexed scan stored metadata and validated content for every detected plain or structured local text source while returning only a compact first-gate summary.
+- [ ] The first gate used only compact type candidates; bounded narrative-context construction began only after type approval.
+- [ ] Local-source workflows initialized with `sourceMode: local`, and the original source registry was locked before type approval.
+- [ ] Metadata-only PDF content was extracted exactly once after type approval, indexed separately, and hydrated onto the original PDF source ID and SHA-256 rather than appended as a second logical source.
+- [ ] `source-readiness` passed before narrative-context construction and verified registry equality, cache SHA-256, complete decode state, nonempty content, and per-source content-integrity hashes.
+- [ ] Same-fingerprint hydration preserved the explicit type approval; changed fingerprints were rejected as source replacement and did not inherit approval.
+- [ ] `scripts/resolve-presentation-type.js` evaluated the original user request before document-derived type signals.
+- [ ] Its persistent type-resolution JSON record was passed to `validate-approval-output.js --stage type`.
+- [ ] An explicit user type or usage direction controlled the primary type; source content did not rerank or replace it.
+- [ ] `产品汇报型`, `产品汇报`, `用于汇报`, and other explicit reporting language mapped to `管理汇报型`.
+- [ ] Persuasive, customer-value, product, or solution content did not convert an explicitly requested report into `营销提案型`.
+- [ ] Autonomous recommendation occurred only when the user requested help choosing, expressed uncertainty, delegated the decision, or supplied no clear direction.
+- [ ] One task-local machine source cache was reused; narrative opened only its derived bounded context, while storyboard and production used the later full production index.
+- [ ] Unchanged original inputs were not reread after the source index was created.
+- [ ] The validated input script was not reread during normal execution; its source was loaded only for modification, failure diagnosis, or revalidation.
+- [ ] Safe text decoding completed with no replacement characters, abnormal control-character ratio, or typical mojibake sequence.
+- [ ] No failed or partially decoded text was passed into content analysis.
+- [ ] No generic text-read failure was used as the normal method of discovering file type or encoding.
+- [ ] Unchanged files were not repeatedly preflighted across workflow stages.
+- [ ] `type-confirmation-fast-path.md` alone governed the first type-confirmation gate; `approval-output.md` governed every later approval-stage response.
+- [ ] The first source scan extracted only the fields required for type selection and did not prematurely design the narrative, storyboard, visual direction, PDF, or PPT.
+- [ ] The first gate used one bounded check instead of the full-deck QA checklist.
+- [ ] Every approval-stage final response contained the complete decision packet and remained understandable with all commentary and tool activity collapsed.
+- [ ] Every explicit user-specified type, style, narrative, emphasis, structure, density preference, and design direction was recorded as a binding anchor and carried forward unchanged.
+- [ ] A supplied direction was extended into necessary execution details without being reranked, replaced, challenged, or surrounded by unrequested alternatives.
+- [ ] A deviation from a supplied direction occurred only because of a specific conflict, impossibility, source constraint, or safety boundary, and only the necessary decision was requested.
+- [ ] No decision-critical recommendation, alternative, image, artifact link, caution, or approval question appeared only in commentary, tool output, or a processing trace.
+- [ ] Required images were embedded in the final response; local image-view previews were treated as validation only.
+- [ ] Approval requests did not use “confirm the above,” “approve the previous content,” or another dependency on collapsed content.
+- [ ] `assets/Infographic of 4 Types of PowerPoint Design Features.png` was displayed before presentation-type approval was requested.
+- [ ] The infographic was rendered as visible image content using a normalized absolute path with forward slashes and an angle-bracket-wrapped Markdown destination, or through the local image-view tool.
+- [ ] No raw Windows backslash path, plain filesystem path, clickable file link, code-fenced image tag, or unrendered Markdown tag was used as a substitute for the infographic.
+- [ ] The type-confirmation output used one section titled `推荐类型` and did not list or explain all four types.
+- [ ] The type-confirmation draft passed `scripts/validate-approval-output.js --stage type --type-resolution <resolution.json>`; its fixed heading was copied without later retranscoding.
+- [ ] The `推荐类型` section stated one primary type, at most one secondary type, audience, occasion, consumption mode, duration or page range, and aspect ratio.
+- [ ] The `推荐类型` section stated the page-design rules for slide density, copy depth, headline style, charts and evidence, presenter dependence, notes or appendices, decision requests, and calls to action.
+- [ ] The `推荐类型` section identified the principal tradeoffs, likely failure mode, and later-stage controls.
+- [ ] The type-confirmation output did not include a separate recommendation summary, recommendation reasons, or output formats.
+- [ ] When the user supplied a type or type tendency, the type gate adopted it directly and described its page-design consequences without reranking the four types.
+- [ ] No secondary type was added to an explicitly directed primary type unless the user requested that secondary type.
+- [ ] The four infographic labels were mapped consistently to Speaker-led, Reading-led, Management review, and Persuasive.
+- [ ] Type, narrative, content structure, and visual direction were approved separately.
+- [ ] `scripts/build-narrative-context.js` created a narrative context within the recorded entry and character bounds while preserving source locations.
+- [ ] The narrative stage did not open the full machine source cache or complete assets, terminology, evidence IDs, gaps, charts, and other full production-index fields.
+- [ ] Targeted expansion, when required, retrieved only named source ranges within a separate character bound.
+- [ ] When the user did not supply a narrative direction, 2–4 genuinely different narratives were derived from the bounded context and presented in one compact comparison table.
+- [ ] When the user supplied a narrative or emphasis, the narrative gate validated and extended it directly, did not generate alternatives, and did not classify unrelated evidence.
+- [ ] The narrative draft used one fixed `叙事逻辑` heading, passed `scripts/validate-approval-output.js --stage narrative`, and was not transformed after validation.
+- [ ] The full production index was completed only after `narrative_approved` and before storyboard generation.
+- [ ] The content-structure stage produced one complete UTF-8 Markdown content storyboard stating the total slide count and listing every slide in approved order.
+- [ ] Slide 01 was the only cover, slide 02 was the only directory, and the last slide was the only closing page.
+- [ ] The directory chapter list exactly matched all sequential chapter dividers by number, name, and order.
+- [ ] Every chapter divider immediately preceded its first content page, contained at least one content page, and every content or special page declared the active chapter.
+- [ ] No content page appeared before the first chapter divider, no orphan chapter divider existed, and no chapter listed in the directory was missing.
+- [ ] The complete storyboard was generated in one pass from the approved narrative and full production index.
+- [ ] The storyboard includes a page inventory with slide number, title, role, content type, recommended presentation method, and key conclusion.
+- [ ] The storyboard includes a shared page-template catalog when two or more slides genuinely reuse one layout system.
+- [ ] Each slide uses exactly three main sections: `页面定义`, `布局线框`, and `页面最终文案`.
+- [ ] Compact key-value bullets and shallow headings reduce blank space and repeated formatting without reducing the slide's information capacity.
+- [ ] No slide expands title, subtitle, body, presentation method, or cautions into unnecessary separate subheadings.
+- [ ] Each slide defines its objective, key takeaway, selected template or layout, one compact layout skeleton, reading order, and full audience-facing copy hierarchy.
+- [ ] Each slide identifies one primary chart, diagram, card, table, or number treatment and its required data; a supporting form appears only when it improves interpretation.
+- [ ] Shared template references remove only repeated geometry and reading logic; each slide still contains its complete unique copy, data, labels, sources, qualifications, and exceptions.
+- [ ] Rationales are present only when the selected form is not self-evident, and fallbacks are present only when required data or assets are genuinely unavailable.
+- [ ] The same statement is not needlessly repeated across objective, takeaway, title, subtitle, supporting copy, layout description, rationale, and notes.
+- [ ] Each slide uses one wireframe plus reading order rather than duplicating the same geometry in a separate content-region list.
+- [ ] Default source, footer, terminology, unit, and page-number conventions are defined globally and repeated per slide only when visible, variable, or slide-specific.
+- [ ] Standard content slides stay within the approved density range or have an explicit reason to exceed it; overloaded pages were split or simplified.
+- [ ] No slide combines multiple dense visual systems, such as a large matrix plus a second card system and long body copy.
+- [ ] Comparison tables use concise labels and remain within a readable column and row count, or were split.
+- [ ] A complete text pass removed malformed punctuation, mismatched quotation marks or code ticks, broken word order, duplicated fragments, incomplete source sentences, and unit-value errors.
+- [ ] Every qualified number remains attached to the correct metric, source status, and limitation.
+- [ ] Slide count, inventory order, slide headings, page markers, chapter numbers, and repeated terminology are consistent.
+- [ ] Comparison, trend, composition, distribution, process, time, hierarchy, geography, causality, key-number, and multidimensional-evaluation content use an appropriate presentation method.
+- [ ] `scripts/validate-storyboard.js` checked slide count, sequential numbering, exact three-section structure, required fields, page classes, density, duplicate titles, and repeated audience-facing lines.
+- [ ] The page-structure summary and content-storyboard document were presented together and approved before visual exploration.
+- [ ] The storyboard presentation draft used one fixed `内容结构` heading, passed `scripts/validate-approval-output.js --stage storyboard`, and was not transformed after validation.
+- [ ] When the explicit-reference fast path did not run, `assets/call_RY3W5.png` and `assets/call_YONHft.png` were both displayed during visual-direction confirmation.
+- [ ] When the user explicitly designated a specific image as the visual reference during the current gate, `approve-visual-reference` validated and hashed it, and the normal visual-direction confirmation output was skipped.
+- [ ] The explicit-reference fast path did not re-display the supplied image, show bundled reference sheets, output recommendation headings, or request a second approval.
+- [ ] A merely attached image, logo, product photo, source illustration, or generic asset did not activate the explicit-reference fast path.
+- [ ] When the explicit-reference fast path did not run, both style-reference assets were rendered as visible image content; neither was represented only by a path, link, or unrendered Markdown tag.
+- [ ] When the explicit-reference fast path did not run, the visual recommendation appeared beneath one fixed `视觉方向` heading, and both reference images appeared consecutively beneath one fixed `风格参考` heading without separate image headings or group titles.
+- [ ] When the explicit-reference fast path did not run, the visual-direction draft passed `scripts/validate-approval-output.js --stage visual`; both fixed headings were copied without later retranscoding.
+- [ ] When the user did not supply a visual direction, the visual-direction output concisely recommended one primary style and at most one supporting style based on the approved type, narrative, audience, density, and brand constraints.
+- [ ] When the user supplied a visual style or style tendency, it was adopted as the primary direction and extended into production rules without a replacement recommendation.
+- [ ] When the explicit-reference fast path did not run, the recommendation, reasons, key visual characteristics, cautions, and both bundled reference images were presented together.
+- [ ] No new three-direction composite, additional style-comparison image, or sample page was generated for visual-direction confirmation.
+- [ ] When the explicit-reference fast path did not run, direction approval was requested and recorded only after both bundled reference images were visible.
+- [ ] One visual direction was explicitly approved before complete PDF production.
+- [ ] The `pdf-production` executable gate succeeded before ImageGen PDF production began.
+- [ ] `start-pdf` recorded the exact storyboard page count and locked `standard` or `terra-stable` before moving workflow state to `pdf_production`.
+- [ ] No formal single-page samples or page-by-page approval stage was created after visual-direction approval.
+- [ ] The bookend, standard, and chapter systems were locked before full-page generation; any special system was necessary and recorded.
+- [ ] Cover and closing reused the bookend constants; directory and content reused one standard background master and title system; all chapter pages reused one chapter system.
+- [ ] Each used page system had one machine-readable specification, one retained reference page, an applicability list, and explicit allowed/prohibited variation.
+- [ ] The visual specification declared deterministic document-level color roles and ordered chart-series colors using `#RRGGBB` values.
+- [ ] Fixed title, page-number, footer, logo, safe-margin, background, divider, and page-chrome constants were included in every applicable production packet.
+- [ ] `scripts/build-imagegen-packets.js` expanded shared templates and produced one complete self-contained ImageGen prompt per slide.
+- [ ] Every page template uses a semantic name; no `T1`/`T2`-style abstract code remains in the storyboard or production packet.
+- [ ] Every referenced semantic page template was expanded into complete layout geometry, reading order, fixed regions, and reusable constraints before ImageGen prompting.
+- [ ] Every ImageGen production packet was self-contained and included complete exact copy, data, labels, units, sources, qualifications, exceptions, and locked visual-system constants.
+- [ ] Every production packet prohibited unapproved visible copy and automatic translation while preserving approved units, model names, acronyms, and technical abbreviations.
+- [ ] No ImageGen prompt or packet contains an abstract template code or relies on “same as above,” “same as the previous slide,” or information from another page.
+- [ ] Every complete slide page was generated directly with ImageGen.
+- [ ] Every successful ImageGen page passed separate generated-geometry checks for minimum resolution and ratio tolerance and retained its untouched path, dimensions, SHA-256, delivery geometry, and whole-image PDF mapping method.
+- [ ] `record-page` received the validator's unchanged accepted source image together with its matching geometry record; a ratio-valid `1671×941` source was not regenerated merely for differing from the `1920×1080` PDF page box.
+- [ ] Each unique page revision had exactly one task-local physical file; no `incoming-slide-*` or duplicate unversioned current-page copy remained.
+- [ ] Matching SHA-256 outputs reused an existing revision, and rollback changed only the manifest pointer without copying image bytes.
+- [ ] Anchor generation used no more than two simultaneous calls, prioritized the first chapter and representative content pages, and retained all anchor outputs as deck pages.
+- [ ] No anchor, page, or partial batch was presented as an approval artifact or followed by another continuation question.
+- [ ] No PDF-production turn ended while the state remained `pdf_production`, except an explicit user pause/cancel or a real blocker requiring new authority, credentials, source material, or a safety decision.
+- [ ] A later turn that found `pdf_production` executed the `pdf-resume` gate and continued missing pages without requesting reapproval.
+- [ ] PDF generation progress came from the persistent manifest, updated a stable progress artifact, exposed only real completed-page previews, and did not pause production or create an approval gate.
+- [ ] `standard` generation used only `imagegen_a` and `imagegen_b`; `terra-stable` used only `imagegen_a`; the independent `checker` continued during degraded operation.
+- [ ] One abnormal ImageGen request affected only that request and line; it did not permanently disable the line.
+- [ ] Two consecutive stable completions automatically restored `dual-generation` and assigned a low- or medium-complexity first-pass recovery probe to the previously abnormal line.
+- [ ] A failed recovery probe or second consecutive line failure reset the stable counter and held extended backoff for exactly two stable completions before another recovery attempt.
+- [ ] Every generation completion, failure, timeout, retry, or inspection completion reran the scheduler and its latest assignments were executed.
+- [ ] Normal latency, material latency growth, and timeout followed the fixed 2× recent-median, six-minute floor, and ten-minute no-progress definitions.
+- [ ] Every current page SHA has an `inspect-page` result before assembly; Checker consumed up to four ready pages in `standard` or one in `terra-stable` without idling usable ImageGen lines.
+- [ ] No complete independent page review was repeated after assembly lock; content, layout, typography, repair quality, and aesthetic judgments remained bound to the pre-assembly SHA results.
+- [ ] Every non-pass inspection recorded structured defect type, severity, region, observed result, expected result, allowed changes, and preservation constraints.
+- [ ] Only `critical` defects consumed repair, regeneration, upstream-fix, or review time; `low`, `medium`, and `high` findings were recorded as ignored and normalized to `pass`.
+- [ ] Localized defects used one ImageGen image-edit attempt with the original revision as reference; no code, overlay, or full redesign was used.
+- [ ] The checker compared every local edit with its original and rejected any unrequested change outside the target.
+- [ ] Rejected local edits restored the original before full-regeneration or user-review fallback; no automatic local-edit loop occurred.
+- [ ] Same-type defects repeated within one page system triggered a shared upstream correction before affected pages were regenerated.
+- [ ] At most two agents used ImageGen while a third available agent inspected completed pages.
+- [ ] Local edits and full regenerations were appended behind unfinished first-pass pages and never inserted ahead of them.
+- [ ] A task-local performance report recorded the page-count target, system lock, packet build, per-page and batch timing, concurrency, retries, outages, assembly, QA, active time, and target result.
+- [ ] PDF page images were not created with Python/PIL, SVG, HTML, Canvas, matplotlib, PowerPoint shapes, screenshot rendering, code-drawn artwork, or exported native PPTX pages.
+- [ ] Generated PDF page images were not patched, overlaid, or text-corrected with code or a secondary rendering process; localized corrections used ImageGen image editing and structural corrections used ImageGen regeneration.
+- [ ] The validated `scripts/assemble-image-pdf.js` was executed directly with task paths supplied as arguments and was not reread during normal execution.
+- [ ] Its persistent JSON record confirmed page count, order, dimensions, ratio, and source-image hashes.
+- [ ] Every accepted critical repair's current revision SHA-256 appeared at the correct slide position in the assembly record.
+- [ ] `record-pdf` confirmed the assembly page count, ordered sources, and hashes exactly matched the complete recorded ImageGen-page manifest.
+- [ ] The PDF artifact and SHA-256 were recorded in workflow state, and the `pdf-presentation` gate succeeded before presentation.
+- [ ] The `pdf-completion` gate succeeded before the PDF-production final response was sent.
+- [ ] No project-specific PDF assembly script was recreated when the bundled script covered the action.
+- [ ] The complete PDF was presented once and the workflow paused for the user's decision.
+- [ ] The PDF presentation draft used one fixed `PDF审阅稿` heading, passed `scripts/validate-approval-output.js --stage pdf --state <workflow-state.json>` only after `pdf-completion`, and was not transformed after validation.
+- [ ] `pdf_presented` was recorded only in a later user turn after the preceding final response actually displayed the PDF.
+- [ ] PDF revisions were driven by explicit user instructions.
+- [ ] PDF revisions used the controlled reopen transition and cleared prior PDF presentation evidence.
+- [ ] Explicit acceptance recorded `pdf_approved` for the displayed PDF path, SHA-256, and page count.
+- [ ] No workbench was started and no import was submitted before `pdf_approved`.
+- [ ] The official Selective Editable PPT start entry passed health checking and imported the same approved PDF.
+- [ ] Imported page count and order matched the approved PDF, and the workflow ended at `handoff_complete`.
+- [ ] A handoff failure preserved PDF approval and did not trigger PDF regeneration or repeat approval.
+- [ ] No direct PPTX-production stage or PPTX output artifact was created by this skill.
+
+## PDF review quality
+
+- [ ] The complete PDF uses one coherent visual system with consistent typography, palette, grid, charts, and source treatment.
+- [ ] Directory and all standard content pages use the same background master, crop logic, grid, texture, recurring decoration, title position, title-frame geometry, typography character, scale hierarchy, color, page-number treatment, divider lines, and margins.
+- [ ] Cover and closing visibly belong to one bookend system while preserving their distinct roles.
+- [ ] Standard content titles match the retained reference in position, dimensions, alignment, font size, weight, and color.
+- [ ] Standard content page numbers, footers, logos, safe margins, background IDs, and page-chrome IDs match the retained reference.
+- [ ] Every observed page color and chart color role belongs to the declared document-level color system; obvious hue, brightness, saturation, or series-order drift was visually reviewed.
+- [ ] All chapter pages follow the same separate chapter-page background family, title placement, chapter number, typography hierarchy, spacing, imagery treatment, and recurring decoration.
+- [ ] Titles, subtitles, body copy, labels, and annotations have a clear reading hierarchy.
+- [ ] The complete montage has coherent rhythm and attractive composition.
+- [ ] Representative pages match the approved storyboard's structure, presentation method, wording, and selected visual direction.
+- [ ] Each PDF page contains exactly one matching original ImageGen slide image with no added visible page content.
+- [ ] After `assemblyReady:true`, no image or PDF was viewed and no deck-wide visual pass was repeated; assembly used only ordered paths, current-revision hashes, accepted-repair provenance, dimensions, ratio, page count, source provenance, and file integrity. Any technical mismatch reopened only the affected scope.
+
+## Final delivery
+
+- [ ] The final report lists only completed work, confirmed results, important decisions, completed checks, and material cautions.
+- [ ] The final report names each bundled script actually executed and states its completed role.
+- [ ] The final report does not list artifacts, stages, checks, or actions that were not created, performed, or requested.
